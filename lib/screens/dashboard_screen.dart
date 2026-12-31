@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../models/pelanggan.dart';
+import '../providers/transaction_provider.dart';
 import 'customer_screen.dart';
 import 'owner_dashboard.dart';
 import 'profile_screen.dart';
@@ -51,6 +53,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
     );
 
     if (!mounted || pelanggan == null) return;
+
+    // Kosongkan draft lama agar tidak tercampur dengan transaksi baru.
+    final provider = context.read<TransactionProvider>();
+    provider.reset();
+    provider.pilihPelanggan(pelanggan);
 
     Navigator.push(
       context,
